@@ -1,9 +1,10 @@
 'use client';
 
 import React, { useRef, useState } from 'react';
-import { ChevronLeft, ChevronRight, ExternalLink, Maximize2, Play, Subtitles, X } from 'lucide-react';
+import { ChevronLeft, ChevronRight, ExternalLink, Maximize2, Subtitles, X } from 'lucide-react';
 import { FILM_CHAPTERS } from '@/data/brexpil';
 import { SectionHeader } from '@/components/ui/SectionHeader';
+import { CinematicMediaCard } from '@/components/ui/cards/CinematicMediaCard';
 
 const CAROUSEL_ITEMS = [
   {
@@ -180,42 +181,28 @@ export function MediaGallerySection() {
               if (offset < -1) offset += CAROUSEL_ITEMS.length;
               const isCenter = offset === 0;
               return (
-                <button
+                <CinematicMediaCard
                   key={item.id}
-                  type="button"
-                  onClick={() => {
-                    if (!isCenter) setActiveIndex(idx);
-                    else if (item.playable) setFullscreen(true);
-                    else if (item.external) window.open(item.external, '_blank', 'noopener,noreferrer');
-                  }}
+                  badge={item.badge}
+                  title={item.title}
+                  subtitle={item.subtitle}
+                  poster={item.poster}
+                  playable={item.playable}
+                  active={isCenter}
                   style={{
                     transform: `translateX(${offset * 46}%) scale(${isCenter ? 1 : 0.8}) rotateY(${
                       offset * -18
                     }deg)`,
                     zIndex: isCenter ? 10 : 1,
-                    opacity: isCenter ? 1 : 0.52,
+                    opacity: isCenter ? 1 : 0.56,
                   }}
-                  className="glass-panel absolute h-[250px] w-[82%] max-w-[460px] cursor-pointer overflow-hidden rounded-3xl transition-all duration-500 sm:h-[290px]"
-                >
-                  <img
-                    src={item.poster}
-                    alt={item.title}
-                    className="h-full w-full object-cover"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#174C43]/88 via-[#174C43]/22 to-transparent" />
-                  {item.playable && isCenter && (
-                    <span className="absolute left-1/2 top-1/2 flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-[var(--accent-primary)] text-[var(--accent-on-primary)] shadow-2xl">
-                      <Play className="ml-0.5 h-6 w-6 fill-current" />
-                    </span>
-                  )}
-                  <div className="absolute bottom-4 left-4 right-4 text-left">
-                    <span className="font-clinical text-[10px] font-semibold uppercase tracking-widest text-[#E8EFE9]">
-                      {item.badge}
-                    </span>
-                    <p className="font-display text-lg font-bold text-white">{item.title}</p>
-                    <p className="text-xs text-[#DCE5DE]">{item.subtitle}</p>
-                  </div>
-                </button>
+                  onClick={() => {
+                    if (!isCenter) setActiveIndex(idx);
+                    else if (item.playable) setFullscreen(true);
+                    else if (item.external)
+                      window.open(item.external, '_blank', 'noopener,noreferrer');
+                  }}
+                />
               );
             })}
           </div>

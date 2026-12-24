@@ -2,8 +2,8 @@
 
 import React, { useState } from 'react';
 import dynamic from 'next/dynamic';
-import { Activity, Atom, Brain, Box } from 'lucide-react';
 import { SectionHeader } from '@/components/ui/SectionHeader';
+import { ScientificFeatureCard } from '@/components/ui/cards/ScientificFeatureCard';
 import { useAppState } from '@/components/providers/AppStateProvider';
 import { BRAIN_REGIONS, type BrainRegion } from '@/components/three/BrainHeroScene';
 
@@ -25,10 +25,10 @@ const ProductShowcase3D = dynamic(
 );
 
 const TABS = [
-  { id: 'brain', label: 'Brain Atlas', icon: Brain, desc: '360° cortical regions & pathway hotspots' },
-  { id: 'synapse', label: 'Synapse View', icon: Activity, desc: 'Educational neurotransmission simulation' },
-  { id: 'molecule', label: '3D Molecule', icon: Atom, desc: 'Verified PubChem CID 11978813 conformer' },
-  { id: 'product', label: 'Strength Range', icon: Box, desc: '6 tablet strengths & official poster' },
+  { id: 'brain', label: 'Brain Atlas', desc: '360° anatomical regions & pathway hotspots' },
+  { id: 'synapse', label: 'Synapse View', desc: 'Educational neurotransmission simulation' },
+  { id: 'molecule', label: '3D Molecule', desc: 'Verified PubChem CID 11978813 conformer' },
+  { id: 'product', label: 'Strength Range', desc: '6 tablet strengths & official poster' },
 ] as const;
 
 export function NeuroLabSection() {
@@ -43,48 +43,22 @@ export function NeuroLabSection() {
         description="Explore anatomical brain regions, general synaptic signaling, the verified 3D molecular geometry of brexpiprazole, and the six-strength tablet portfolio."
       />
 
-      {/* Mode Switcher */}
+      {/* Interactive Scientific Feature Cards */}
       <div
         role="tablist"
         aria-label="3D visualization modules"
-        className="mb-6 grid grid-cols-2 gap-2.5 lg:grid-cols-4"
+        className="mb-6 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4"
       >
-        {TABS.map((tab) => {
-          const Icon = tab.icon;
-          const active = activeNeuroTab === tab.id;
-          return (
-            <button
-              key={tab.id}
-              type="button"
-              role="tab"
-              aria-selected={active}
-              onClick={() => setActiveNeuroTab(tab.id)}
-              className={`flex cursor-pointer items-start gap-3 rounded-2xl border p-4 text-left transition ${
-                active
-                  ? 'border-[var(--accent-primary)] bg-[var(--bg-pill)] shadow-[var(--shadow-glow)]'
-                  : 'border-[var(--border-subtle)] bg-[var(--bg-surface)] hover:border-[var(--border-strong)]'
-              }`}
-            >
-              <span
-                className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${
-                  active
-                    ? 'bg-[var(--accent-primary)] text-[var(--accent-on-primary)]'
-                    : 'bg-[var(--bg-pill)] text-[var(--accent-primary)]'
-                }`}
-              >
-                <Icon className="h-4 w-4" />
-              </span>
-              <div className="min-w-0">
-                <p className="font-display text-sm font-bold text-[var(--text-primary)]">
-                  {tab.label}
-                </p>
-                <p className="mt-0.5 text-[11px] leading-snug text-[var(--text-muted)]">
-                  {tab.desc}
-                </p>
-              </div>
-            </button>
-          );
-        })}
+        {TABS.map((tab) => (
+          <ScientificFeatureCard
+            key={tab.id}
+            id={tab.id}
+            label={tab.label}
+            description={tab.desc}
+            active={activeNeuroTab === tab.id}
+            onSelect={() => setActiveNeuroTab(tab.id)}
+          />
+        ))}
       </div>
 
       {/* Main 3D Stage */}

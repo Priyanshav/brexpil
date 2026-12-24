@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { Manrope, Inter, IBM_Plex_Sans } from 'next/font/google';
+import { Manrope, Inter, IBM_Plex_Sans, Lora } from 'next/font/google';
 import './globals.css';
 import { AppStateProvider } from '@/components/providers/AppStateProvider';
 
@@ -21,6 +21,13 @@ const ibmPlex = IBM_Plex_Sans({
   subsets: ['latin'],
   variable: '--font-ibm-plex',
   weight: ['400', '500', '600'],
+  display: 'swap',
+});
+
+const lora = Lora({
+  subsets: ['latin'],
+  variable: '--font-lora',
+  weight: ['500', '600', '700'],
   display: 'swap',
 });
 
@@ -56,7 +63,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
       </head>
       <body
-        className={`${manrope.variable} ${inter.variable} ${ibmPlex.variable} clinical-canvas antialiased`}
+        className={`${manrope.variable} ${inter.variable} ${ibmPlex.variable} ${lora.variable} clinical-canvas antialiased`}
       >
         <AppStateProvider>{children}</AppStateProvider>
       </body>

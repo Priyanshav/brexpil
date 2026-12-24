@@ -36,6 +36,7 @@ import { BRAND } from '@/lib/constants';
 import { useAppState } from '@/components/providers/AppStateProvider';
 import { SectionHeader } from '@/components/ui/SectionHeader';
 import { TiltCard } from '@/components/ui/TiltCard';
+import { BentoResourceCard } from '@/components/ui/cards/BentoResourceCard';
 
 const BrexpilProduct3D = dynamic(
   () => import('@/components/three/pharma/BrexpilProduct3D').then((m) => m.BrexpilProduct3D),
@@ -175,15 +176,16 @@ export function ProductInfoSection() {
           </div>
         )}
 
-        {/* 2. INDICATIONS */}
+        {/* 2. INDICATIONS — Asymmetric Bento Grid */}
         {activeProductTab === 'indications' && (
           <div className="grid gap-5 lg:grid-cols-3">
-            {USFDA_INDICATIONS.map((ind) => {
+            {USFDA_INDICATIONS.map((ind, idx) => {
               const saved = isBookmarked(`ind-${ind.id}`);
               return (
-                <div
+                <BentoResourceCard
                   key={ind.id}
-                  className="flex flex-col justify-between rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5"
+                  tone={idx === 2 ? 'featured' : 'default'}
+                  className="flex flex-col justify-between"
                 >
                   <div>
                     <div className="flex items-start justify-between gap-2">
@@ -201,8 +203,10 @@ export function ProductInfoSection() {
                             meta: ind.target,
                           })
                         }
-                        className={`cursor-pointer rounded-full p-1.5 ${
-                          saved ? 'text-[var(--accent-champagne)]' : 'text-[var(--text-muted)] hover:text-[var(--text-primary)]'
+                        className={`cursor-pointer rounded-lg p-1.5 transition ${
+                          saved
+                            ? 'text-[var(--accent-primary)]'
+                            : 'text-[var(--text-muted)] hover:text-[var(--text-primary)]'
                         }`}
                         aria-label={`Bookmark ${ind.title}`}
                       >
@@ -211,22 +215,22 @@ export function ProductInfoSection() {
                     </div>
 
                     {ind.highlight && (
-                      <span className="mt-2 inline-block rounded-full bg-[var(--bg-champagne-soft)] px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-[var(--accent-champagne)]">
+                      <span className="mt-2 inline-block rounded-md bg-[var(--accent-primary)] px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-[var(--accent-on-primary)]">
                         {ind.highlight}
                       </span>
                     )}
 
-                    <h3 className="font-display mt-2 text-lg font-bold text-[var(--text-primary)]">
+                    <h3 className="font-editorial mt-2.5 text-xl font-semibold leading-snug text-[var(--text-primary)]">
                       {ind.title}
                     </h3>
-                    <p className="text-xs font-medium text-[var(--accent-primary)]">
+                    <p className="mt-0.5 text-xs font-medium text-[var(--accent-primary)]">
                       {ind.population}
                     </p>
                     <p className="mt-3 text-xs leading-relaxed text-[var(--text-secondary)]">
                       {ind.summary}
                     </p>
 
-                    <div className="mt-4 space-y-1.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-deep)]/60 p-3">
+                    <div className="mt-4 space-y-1.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-deep)] p-3.5">
                       <p className="font-clinical text-[10px] font-semibold uppercase tracking-wider text-[var(--text-muted)]">
                         Titration Schedule
                       </p>
@@ -246,7 +250,7 @@ export function ProductInfoSection() {
                     </p>
                     <p className="font-clinical mt-1">Citation: {ind.citation}</p>
                   </div>
-                </div>
+                </BentoResourceCard>
               );
             })}
           </div>
@@ -303,26 +307,14 @@ export function ProductInfoSection() {
         {activeProductTab === 'safety' && (
           <div className="grid gap-4 md:grid-cols-2">
             {SAFETY_ITEMS.map((item) => (
-              <div
+              <BentoResourceCard
                 key={item.title}
-                className={`rounded-2xl border p-5 ${
-                  item.severity === 'critical'
-                    ? 'border-[var(--border-champagne)] bg-[var(--bg-champagne-soft)]'
-                    : item.severity === 'warning'
-                    ? 'border-amber-400/35 bg-amber-400/10'
-                    : 'border-[var(--border-subtle)] bg-[var(--bg-surface)]'
-                }`}
+                tone={item.severity === 'critical' || item.severity === 'warning' ? 'caution' : 'default'}
               >
                 <div className="flex items-start gap-3">
-                  <AlertTriangle
-                    className={`mt-0.5 h-5 w-5 shrink-0 ${
-                      item.severity === 'critical'
-                        ? 'text-[var(--accent-champagne)]'
-                        : 'text-[var(--accent-primary)]'
-                    }`}
-                  />
+                  <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-[var(--accent-primary)]" />
                   <div>
-                    <h3 className="font-display text-base font-bold text-[var(--text-primary)]">
+                    <h3 className="font-editorial text-base font-semibold text-[var(--text-primary)]">
                       {item.title}
                     </h3>
                     <p className="mt-1.5 text-sm leading-relaxed text-[var(--text-secondary)]">
@@ -330,7 +322,7 @@ export function ProductInfoSection() {
                     </p>
                   </div>
                 </div>
-              </div>
+              </BentoResourceCard>
             ))}
           </div>
         )}

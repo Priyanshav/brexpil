@@ -1,12 +1,12 @@
 'use client';
 
 import React, { useMemo, useState } from 'react';
-import { ArrowUpRight, Bookmark, Calendar, ExternalLink, Search, X } from 'lucide-react';
+import { ExternalLink, Search, X } from 'lucide-react';
 import { NEWS_ARTICLES } from '@/data/brexpil';
 import type { NewsArticle } from '@/lib/types';
 import { useAppState } from '@/components/providers/AppStateProvider';
 import { SectionHeader } from '@/components/ui/SectionHeader';
-import { TiltCard } from '@/components/ui/TiltCard';
+import { EditorialCard } from '@/components/ui/cards/EditorialCard';
 
 export function NewsBitesSection() {
   const { isBookmarked, toggleBookmark, recordRecent } = useAppState();
@@ -82,88 +82,34 @@ export function NewsBitesSection() {
         </div>
       </div>
 
-      {/* Bento Article Cards */}
+      {/* Editorial News Cards */}
       <div className="grid gap-6 md:grid-cols-2">
         {filtered.map((article, idx) => {
           const saved = isBookmarked(`news-${article.id}`);
           return (
-            <TiltCard key={article.id} maxTilt={4} className="flex flex-col justify-between p-6 sm:p-7">
-              <div>
-                <div className="flex items-start justify-between gap-4">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <span className="font-clinical rounded-full bg-[var(--bg-pill)] px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-[var(--accent-primary)]">
-                      {article.category}
-                    </span>
-                    <span className="inline-flex items-center gap-1 text-xs text-[var(--text-muted)]">
-                      <Calendar className="h-3 w-3" />
-                      {article.date}
-                    </span>
-                  </div>
-
-                  <button
-                    type="button"
-                    onClick={() =>
-                      toggleBookmark({
-                        id: `news-${article.id}`,
-                        title: article.headline,
-                        type: 'Article',
-                        href: '#news',
-                        meta: article.date,
-                      })
-                    }
-                    className={`flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full border transition ${
-                      saved
-                        ? 'border-[var(--accent-champagne-raw)] bg-[var(--bg-champagne-soft)] text-[var(--accent-champagne)]'
-                        : 'border-[var(--border-subtle)] text-[var(--text-muted)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]'
-                    }`}
-                    aria-label={saved ? 'Remove bookmark' : 'Bookmark article'}
-                    aria-pressed={saved}
-                  >
-                    <Bookmark className={`h-4 w-4 ${saved ? 'fill-current' : ''}`} />
-                  </button>
-                </div>
-
-                {/* Abstract decorative emblem */}
-                <div
-                  aria-hidden="true"
-                  className="mt-5 flex h-12 w-12 items-center justify-center rounded-2xl border border-[var(--border-subtle)] bg-gradient-to-br from-[#E8EFE9] to-[#DCE5DE]"
-                >
-                  <span className="font-display text-sm font-extrabold text-[var(--accent-primary)]">
-                    0{idx + 1}
-                  </span>
-                </div>
-
-                <h3 className="font-display mt-4 text-xl font-bold leading-snug text-[var(--text-primary)] sm:text-2xl">
-                  {article.headline}
-                </h3>
-
-                <p className="mt-3 line-clamp-3 text-sm leading-relaxed text-[var(--text-secondary)]">
-                  {article.body.split('\n')[0]}
-                </p>
-
-                <p className="font-clinical mt-4 text-xs text-[var(--text-muted)]">
-                  Source: {article.source} · {article.readingTime}
-                </p>
-              </div>
-
-              <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border-subtle)] pt-4">
-                <button
-                  type="button"
-                  onClick={() => openPreview(article)}
-                  className="inline-flex cursor-pointer items-center gap-1.5 text-sm font-semibold text-[var(--accent-primary)] hover:underline"
-                >
-                  Read summary preview →
-                </button>
-                <a
-                  href={article.sourceUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
-                >
-                  WHO Source <ArrowUpRight className="h-3.5 w-3.5" />
-                </a>
-              </div>
-            </TiltCard>
+            <EditorialCard
+              key={article.id}
+              index={idx}
+              category={article.category}
+              date={article.date}
+              readingTime={article.readingTime}
+              headline={article.headline}
+              excerpt={article.body.split('\n')[0]}
+              source={article.source}
+              sourceUrl={article.sourceUrl}
+              bookmarked={saved}
+              illustrationVariant={idx === 0 ? 'community' : 'connection'}
+              onToggleBookmark={() =>
+                toggleBookmark({
+                  id: `news-${article.id}`,
+                  title: article.headline,
+                  type: 'Article',
+                  href: '#news',
+                  meta: article.date,
+                })
+              }
+              onReadPreview={() => openPreview(article)}
+            />
           );
         })}
       </div>
