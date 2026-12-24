@@ -1,0 +1,355 @@
+@import "tailwindcss";
+@import "maplibre-gl/dist/maplibre-gl.css";
+
+@theme inline {
+  --font-display: var(--font-manrope), "Manrope", system-ui, sans-serif;
+  --font-sans: var(--font-inter), "Inter", system-ui, sans-serif;
+  --font-clinical: var(--font-ibm-plex), "IBM Plex Sans", system-ui, sans-serif;
+
+  /* Clinical White tokens */
+  --color-cw-bg: #FFFFFF;
+  --color-cw-secondary: #F5F7F4;
+  --color-cw-accent: #285346;
+  --color-cw-text: #26382F;
+  --color-cw-muted: #657568;
+  --color-cw-border: #DDE5DF;
+
+  /* Eucalyptus Green tokens */
+  --color-eu-bg: #E5EEE7;
+  --color-eu-ivory: #F6F9F3;
+  --color-eu-accent: #416B55;
+  --color-eu-hover: #315441;
+  --color-eu-secondary: #A3BFA0;
+  --color-eu-soft: #D2E2D4;
+  --color-eu-text: #263A30;
+  --color-eu-muted: #62776B;
+  --color-eu-border: #CDDCCF;
+  --color-eu-forest: #1F352A;
+}
+
+/* =========================================================
+   THEME 1 — Clinical White (Default for every visitor)
+   ========================================================= */
+:root,
+html[data-theme="clinical-white"] {
+  --font-manrope: "Manrope", system-ui, sans-serif;
+  --font-inter: "Inter", system-ui, sans-serif;
+  --font-ibm-plex: "IBM Plex Sans", system-ui, sans-serif;
+
+  --bg-page: #FFFFFF;
+  --bg-deep: #F5F7F4;
+  --bg-stage: #F5F7F4;
+  --bg-nav: rgba(255, 255, 255, 0.96);
+  --bg-surface: #FFFFFF;
+  --bg-surface-strong: rgba(255, 255, 255, 0.97);
+  --bg-surface-hover: #EEF2EE;
+  --bg-input: #FFFFFF;
+  --bg-modal-scrim: rgba(38, 56, 47, 0.42);
+  --bg-pill: #EDF3EF;
+  --bg-champagne-soft: #F5F7F4;
+
+  /* Section surface rhythm (predominantly white with whisper-light sage) */
+  --section-hero: linear-gradient(180deg, #FFFFFF 0%, #F5F7F4 100%);
+  --section-product: #FFFFFF;
+  --section-films: #F5F7F4;
+  --section-capsules: #FFFFFF;
+  --section-news: #F5F7F4;
+  --section-chemist: #FFFFFF;
+  --section-upcoming: #F5F7F4;
+  --section-contact: #FFFFFF;
+
+  /* Footer tokens (light clinical footer in default mode) */
+  --footer-bg: #F5F7F4;
+  --footer-border: #DDE5DF;
+  --footer-text: #26382F;
+  --footer-text-secondary: #516256;
+  --footer-text-muted: #657568;
+  --footer-accent: #285346;
+  --footer-box-bg: #FFFFFF;
+  --footer-box-border: #CDD8D0;
+
+  --border-subtle: #DDE5DF;
+  --border-strong: #B6C7BB;
+  --border-champagne: #CDD8D0;
+
+  --text-primary: #26382F;
+  --text-secondary: #516256;
+  --text-muted: #657568;
+
+  --accent-primary: #285346;
+  --accent-primary-hover: #1D3E34;
+  --accent-on-primary: #FFFFFF;
+  --accent-secondary: #7C9D8E;
+  --accent-champagne: #285346;
+  --accent-champagne-raw: #7C9D8E;
+
+  --gradient-canvas:
+    radial-gradient(64rem 38rem at 12% 0%, rgba(245, 247, 244, 0.9), transparent 62%),
+    radial-gradient(48rem 32rem at 92% 6%, rgba(221, 229, 223, 0.36), transparent 58%);
+  --gradient-progress: linear-gradient(90deg, #285346 0%, #6B9080 55%, #B8C9BE 100%);
+  --grid-stroke: rgba(40, 83, 70, 0.038);
+
+  --shadow-card: 0 1px 2px rgba(38, 56, 47, 0.04), 0 8px 24px -16px rgba(38, 56, 47, 0.12);
+  --shadow-glass: 0 2px 6px rgba(38, 56, 47, 0.04), 0 16px 38px -20px rgba(38, 56, 47, 0.15);
+  --shadow-glow: 0 6px 20px -12px rgba(40, 83, 70, 0.22);
+
+  /* Chart tokens */
+  --chart-1: #285346;
+  --chart-2: #7C9D8E;
+  --chart-3: #C5D1C8;
+  --chart-grid: rgba(40, 83, 70, 0.08);
+  --chart-tick: #516256;
+  --chart-tooltip-bg: #FFFFFF;
+  --chart-tooltip-border: #DDE5DF;
+  --chart-tooltip-text: #26382F;
+
+  --radius-card: 1rem;
+  --radius-panel: 1.25rem;
+  color-scheme: light;
+}
+
+/* =========================================================
+   THEME 2 — Eucalyptus Green (60% ivory/white · 25% eucalyptus
+             10% deep forest green · 5% soft decorative accents)
+   ========================================================= */
+html[data-theme="eucalyptus-green"] {
+  --bg-page: #F6F9F3;
+  --bg-deep: #E5EEE7;
+  --bg-stage: #EDF3EE;
+  --bg-nav: rgba(246, 249, 243, 0.96);
+  --bg-surface: #FFFFFF;
+  --bg-surface-strong: rgba(255, 255, 255, 0.97);
+  --bg-surface-hover: #E5EEE7;
+  --bg-input: #FFFFFF;
+  --bg-modal-scrim: rgba(31, 53, 42, 0.44);
+  --bg-pill: #E5EEE7;
+  --bg-champagne-soft: #ECF2EC;
+
+  /* Intentional section-wise alternating surfaces */
+  --section-hero: linear-gradient(155deg, #E5EEE7 0%, #F6F9F3 62%, #E5EEE7 100%);
+  --section-product: #FFFFFF;
+  --section-films: #E5EEE7;
+  --section-capsules: linear-gradient(180deg, #E5EEE7 0%, #D2E2D4 100%);
+  --section-news: #F6F9F3;
+  --section-chemist: #FFFFFF;
+  --section-upcoming: #F6F9F3;
+  --section-contact: #FFFFFF;
+
+  /* Deep Forest Green Footer with high-contrast ivory typography */
+  --footer-bg: #1F352A;
+  --footer-border: #315441;
+  --footer-text: #F6F9F3;
+  --footer-text-secondary: #D2E2D4;
+  --footer-text-muted: #A9C0AE;
+  --footer-accent: #C7DFC4;
+  --footer-box-bg: #263F32;
+  --footer-box-border: #416B55;
+
+  --border-subtle: #CDDCCF;
+  --border-strong: #A3BFA0;
+  --border-champagne: #B7CEB6;
+
+  --text-primary: #263A30;
+  --text-secondary: #485F52;
+  --text-muted: #62776B;
+
+  --accent-primary: #416B55;
+  --accent-primary-hover: #315441;
+  --accent-on-primary: #F6F9F3;
+  --accent-secondary: #A3BFA0;
+  --accent-champagne: #315441;
+  --accent-champagne-raw: #A3BFA0;
+
+  --gradient-canvas:
+    radial-gradient(60rem 36rem at 12% 0%, rgba(210, 226, 212, 0.48), transparent 62%),
+    radial-gradient(48rem 32rem at 92% 8%, rgba(229, 238, 231, 0.65), transparent 60%);
+  --gradient-progress: linear-gradient(90deg, #315441 0%, #416B55 52%, #A3BFA0 100%);
+  --grid-stroke: rgba(65, 107, 85, 0.05);
+
+  --shadow-card: 0 1px 3px rgba(38, 58, 48, 0.05), 0 10px 26px -18px rgba(38, 58, 48, 0.14);
+  --shadow-glass: 0 2px 6px rgba(38, 58, 48, 0.05), 0 16px 38px -20px rgba(38, 58, 48, 0.16);
+  --shadow-glow: 0 6px 20px -12px rgba(65, 107, 85, 0.24);
+
+  /* Chart tokens */
+  --chart-1: #416B55;
+  --chart-2: #A3BFA0;
+  --chart-3: #D2E2D4;
+  --chart-grid: rgba(65, 107, 85, 0.1);
+  --chart-tick: #485F52;
+  --chart-tooltip-bg: #FFFFFF;
+  --chart-tooltip-border: #CDDCCF;
+  --chart-tooltip-text: #263A30;
+
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  font-family: var(--font-inter), "Inter", system-ui, sans-serif;
+  line-height: 1.6;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 260ms ease, color 260ms ease;
+}
+
+.clinical-canvas {
+  background-image: var(--gradient-canvas);
+  transition: background-color 260ms ease, background-image 260ms ease;
+}
+
+/* Section surface rhythm helpers */
+.surface-hero {
+  background: var(--section-hero);
+  transition: background 260ms ease;
+}
+.surface-product {
+  background: var(--section-product);
+  transition: background-color 260ms ease;
+}
+.surface-films {
+  background: var(--section-films);
+  transition: background-color 260ms ease;
+}
+.surface-capsules {
+  background: var(--section-capsules);
+  transition: background 260ms ease;
+}
+.surface-news {
+  background: var(--section-news);
+  transition: background-color 260ms ease;
+}
+.surface-chemist {
+  background: var(--section-chemist);
+  transition: background-color 260ms ease;
+}
+.surface-upcoming {
+  background: var(--section-upcoming);
+  transition: background-color 260ms ease;
+}
+.surface-contact {
+  background: var(--section-contact);
+  transition: background-color 260ms ease;
+}
+
+.font-display {
+  font-family: var(--font-manrope), "Manrope", system-ui, sans-serif;
+  letter-spacing: -0.02em;
+}
+
+.font-clinical {
+  font-family: var(--font-ibm-plex), "IBM Plex Sans", monospace;
+}
+
+/* Restrained, tactile clinical card surfaces with soft realistic shadow */
+.glass-panel {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-card);
+  transition: background-color 260ms ease, border-color 260ms ease, box-shadow 260ms ease;
+}
+
+.glass-panel-strong {
+  background: var(--bg-surface-strong);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-glass);
+  transition: background-color 260ms ease, border-color 260ms ease, box-shadow 260ms ease;
+}
+
+/* Subtle scientific blueprint grid */
+.grid-backdrop {
+  background-image:
+    linear-gradient(to right, var(--grid-stroke) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-stroke) 1px, transparent 1px);
+  background-size: 52px 52px;
+}
+
+/* Always preserve authentic Brexpil & Alteus brand logo colors */
+.logo-adaptive {
+  filter: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 3px;
+}
+
+section[id],
+div[id="home"] {
+  scroll-margin-top: 90px;
+}
+
+@keyframes radarPulse {
+  0% {
+    transform: scale(0.75);
+    opacity: 0.42;
+  }
+  100% {
+    transform: scale(1.95);
+    opacity: 0;
+  }
+}
+
+.radar-ring {
+  animation: radarPulse 4.2s cubic-bezier(0.2, 0.6, 0.3, 1) infinite;
+}
+
+.radar-ring-delay {
+  animation: radarPulse 4.2s cubic-bezier(0.2, 0.6, 0.3, 1) 2.1s infinite;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .radar-ring,
+  .radar-ring-delay {
+    animation: none !important;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+/* MapLibre popup styling */
+.maplibregl-popup-content {
+  background: var(--bg-surface) !important;
+  color: var(--text-primary) !important;
+  border: 1px solid var(--border-subtle) !important;
+  border-radius: 12px !important;
+  padding: 12px 14px !important;
+  box-shadow: var(--shadow-glass) !important;
+  font-family: var(--font-inter), sans-serif !important;
+}
+.maplibregl-popup-tip {
+  border-top-color: var(--bg-surface) !important;
+  border-bottom-color: var(--bg-surface) !important;
+}
+.maplibregl-popup-close-button {
+  color: var(--text-muted) !important;
+  font-size: 18px !important;
+  padding: 4px 8px !important;
+}
